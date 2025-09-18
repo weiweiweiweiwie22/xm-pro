@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.weiwei.xmservice.mapper.EmployeeMapper">
+    <select id="selectAll" resultType="com.weiwei.xmservice.entity.Employee">
+        select employee.*, department.name as departmentName from employee
+            left join department on employee.department_id = department.id
+        <where>
+        <if test="name != null">
+            employee.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        </where>
+                 order by employee.id desc
+    </select>
+
+    <select id="selectById" resultType="com.weiwei.xmservice.entity.Employee" parameterType="integer">
+        select * from employee where id = #{id}
+    </select>
+
+    <select id="selectByNo" resultType="com.weiwei.xmservice.entity.Employee" parameterType="string">
+        select * from employee where no = #{no}
+    </select>
+
+    <select id="selectByUsername" resultType="com.weiwei.xmservice.entity.Employee" parameterType="string">
+        select * from employee where username = #{username}
+    </select>
+
+        <insert id="add" parameterType="com.weiwei.xmservice.entity.Employee">
+        insert into employee(username,password,role,name,sex,no,age,description,department_id,avatar) values(#{username},#{password},#{role},#{name},#{sex},#{no},#{age},#{description},#{departmentId},#{avatar})
+    </insert>
+
+    <update id="update" parameterType="com.weiwei.xmservice.entity.Employee">
+        update employee set username = #{username},password = #{password},role = #{role}, name = #{name},sex = #{sex},no = #{no},age = #{age},description = #{description},department_id = #{departmentId},avatar = #{avatar} where id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="com.weiwei.xmservice.entity.Employee">
+        delete from employee where id = #{id}
+    </delete>
+
+
+
+
+
+</mapper>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.weiwei.xmservice.mapper.AdminMapper">
+    <select id="selectAll" resultType="com.weiwei.xmservice.entity.Admin">
+        select * from admin
+        <where>
+        <if test="name != null">
+            name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        </where>
+                 order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.weiwei.xmservice.entity.Admin" parameterType="integer">
+        select * from admin where id = #{id}
+    </select>
+
+    <select id="selectByUsername" resultType="com.weiwei.xmservice.entity.Admin" parameterType="string">
+        select * from admin where username = #{username}
+    </select>
+
+        <insert id="add" parameterType="com.weiwei.xmservice.entity.Admin">
+        insert into admin(username,password,role,name,avatar) values(#{username},#{password},#{role},#{name},#{avatar})
+    </insert>
+
+    <update id="update" parameterType="com.weiwei.xmservice.entity.Admin">
+        update admin set username = #{username},password = #{password},role = #{role}, name = #{name},avatar = #{avatar} where id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="com.weiwei.xmservice.entity.Admin">
+        delete from admin where id = #{id}
+    </delete>
+
+
+
+
+
+</mapper>
