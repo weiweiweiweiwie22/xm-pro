@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    # 你的数据库名称，建议新建一个，例如 dingtalk_audit
+    url: jdbc:mysql://localhost:3306/dingtalk_audit?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    # 你的MySQL用户名，通常是 root
+    username: root
+    # 你的MySQL密码
+    password: 123456
+    # 使用MySQL 8的驱动
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    # 让Hibernate根据你的Java实体类自动更新数据库表结构
+    hibernate:
+      ddl-auto: update
+    # 在控制台打印出Hibernate生成的SQL语句，方便调试
+    show-sql: true
+    properties:
+      hibernate:
+        # 格式化打印出来的SQL
+        format_sql: true
